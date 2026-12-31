@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year — A Small Surprise For You</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative / Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- QRCode.js CDN for real scannable QR codes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        /* Custom Theme Variables & Typography */
+        :root {
+            --midnight-deep: #071226;
+            --midnight-card: #0c1f3f;
+            --gold-light: #f9e29c;
+            --gold-mid: #d4af37;
+            --gold-dark: #aa8220;
+        }
+
+        body {
+            background: radial-gradient(circle at top center, #112a52 0%, #071226 60%, #040b18 100%);
+            color: #f8f5ec;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-serif-gold {
+            font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Gold Gradient Text */
+        .gold-text {
+            background: linear-gradient(135deg, #fff6cf 0%, #f4d275 30%, #d4af37 60%, #fceabb 85%, #aa8220 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 15px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Decorative Gold Border Card */
+        .ornate-card {
+            background: linear-gradient(160deg, rgba(16, 40, 79, 0.88) 0%, rgba(7, 18, 38, 0.94) 100%);
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(212, 175, 55, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Golden Ribbon Banner */
+        .gold-ribbon {
+            background: linear-gradient(90deg, #aa8220 0%, #f9e29c 25%, #d4af37 50%, #f9e29c 75%, #aa8220 100%);
+            color: #0b1930;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+            position: relative;
+        }
+
+        /* Glowing Pulse Button */
+        .btn-glow {
+            background: linear-gradient(135deg, #f4d275 0%, #d4af37 50%, #b88a1e 100%);
+            color: #071226;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 35px rgba(249, 226, 156, 0.75);
+        }
+
+        /* QR Code Container Styling */
+        #qrcode-container img, #qrcode-container canvas {
+            margin: 0 auto;
+            border-radius: 0.75rem;
+            display: block;
+        }
+
+        /* Canvas Fireworks Background */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating Hearts Animation */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.3) rotate(25deg);
+                opacity: 0;
+            }
+        }
+        .floating-heart {
+            position: fixed;
+            bottom: -30px;
+            pointer-events: none;
+            z-index: 50;
+            animation: floatUp linear forwards;
+        }
+
+        /* Smooth Screen Fade */
+        .screen-transition {
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        /* Print styles for saving/printing the card */
+        @media print {
+            body {
+                background: #071226 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #bg-canvas {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- Animated Fireworks & Stars Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Custom Message Toast (No alert()) -->
+    <div id="toast-msg" class="fixed top-5 right-5 z-50 hidden bg-[#0f2547] border border-[#d4af37] text-[#f9e29c] px-5 py-3 rounded-xl shadow-2xl text-sm font-medium transition-all duration-300">
+        Action completed!
+    </div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-2xl mx-auto">
+
+        <!-- ========================================= -->
+        <!-- 1. LANDING SCREEN (CARD FRONT)            -->
+        <!-- ========================================= -->
+        <section id="card-front" class="screen-transition ornate-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+            <!-- Corner Gold Accents -->
+            <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-[#d4af37]/60 rounded-tl-lg"></div>
+            <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-[#d4af37]/60 rounded-tr-lg"></div>
+            <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-[#d4af37]/60 rounded-bl-lg"></div>
+            <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-[#d4af37]/60 rounded-br-lg"></div>
+
+            <!-- Header -->
+            <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-[#f9e29c]/80 mb-2">✨ Cheers To Us ✨</p>
+            <h1 class="font-serif-gold gold-text text-4xl sm:text-5xl md:text-6xl font-black tracking-wide leading-tight mb-5">
+                HAPPY<br>NEW YEAR
+            </h1>
+
+            <!-- Golden Ribbon Badge -->
+            <div class="inline-block gold-ribbon px-6 sm:px-10 py-2.5 rounded-full font-bold text-xs sm:text-sm tracking-[0.18em] uppercase mb-8">
+                A SMALL SURPRISE FOR YOU!
+            </div>
+
+            <!-- QR Code Display Frame -->
+            <div class="mx-auto bg-white p-4 rounded-2xl shadow-2xl border-4 border-[#d4af37]/80 w-fit max-w-full mb-5 transition-transform hover:scale-[1.02]">
+                <div id="qrcode-container" class="flex items-center justify-center min-w-[200px] min-h-[200px]"></div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-[#f9e29c]/90 tracking-widest uppercase font-medium mb-6">
+                Scan to Reveal Your Surprise ❤️
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4 no-print">
+                <button id="open-surprise-btn" class="btn-glow w-full sm:w-auto px-8 py-3.5 rounded-full font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Open Your Surprise ❤️</span>
+                </button>
+                <button id="toggle-qr-editor-btn" class="w-full sm:w-auto px-6 py-3.5 rounded-full border border-[#d4af37]/60 text-[#f9e29c] hover:bg-[#d4af37]/15 text-sm font-medium transition cursor-pointer">
+                    Customize QR Link
+                </button>
+            </div>
+
+            <!-- Expandable Custom QR Link Generator -->
+            <div id="qr-editor-panel" class="hidden mt-4 p-4 rounded-2xl bg-[#071226]/80 border border-[#d4af37]/40 text-left no-print">
+                <label for="custom-qr-input" class="block text-xs font-medium text-[#f9e29c] mb-2">
+                    Paste any link or short wish text to generate a real scannable QR code:
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input id="custom-qr-input" type="text" placeholder="https://your-hosted-link.com or text..." class="flex-1 bg-[#0c1f3f] border border-[#d4af37]/40 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#f9e29c]">
+                    <button id="generate-qr-btn" class="bg-[#d4af37] hover:bg-[#f4d275] text-[#071226] font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+                        Generate
+                    </button>
+                </div>
+                <p class="text-[11px] text-gray-300 mt-2">
+                    Tip: Once you host this HTML file online (e.g., GitHub Pages or Netlify), paste that URL above to make a permanent QR card!
+                </p>
+            </div>
+
+            <!-- Footer Print/Save Button -->
+            <div class="mt-4 pt-4 border-t border-[#d4af37]/20 flex flex-wrap items-center justify-center gap-4 text-xs text-[#f9e29c]/70 no-print">
+                <button id="download-qr-btn" class="hover:text-[#f9e29c] underline underline-offset-4 cursor-pointer">Download QR Image</button>
+                <span>•</span>
+                <button id="print-card-btn" class="hover:text-[#f9e29c] underline underline-offset-4 cursor-pointer">Print Card</button>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- 2. SURPRISE REVEAL SCREEN (LOVE LETTER)   -->
+        <!-- ========================================= -->
+        <section id="surprise-reveal" class="hidden screen-transition opacity-0 translate-y-6 ornate-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+            <!-- Corner Gold Accents -->
+            <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-[#d4af37]/60 rounded-tl-lg"></div>
+            <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-[#d4af37]/60 rounded-tr-lg"></div>
+            <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-[#d4af37]/60 rounded-bl-lg"></div>
+            <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-[#d4af37]/60 rounded-br-lg"></div>
+
+            <!-- Heading -->
+            <div class="text-center mb-8">
+                <span class="inline-block px-4 py-1 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#f9e29c] text-xs uppercase tracking-widest mb-3">
+                    A Small Surprise For You ❤️
+                </span>
+                <h2 class="font-playfair gold-text text-3xl sm:text-4xl font-bold leading-snug">
+                    Happy New Year Nanna! ✨
+                </h2>
+            </div>
+
+            <!-- Main Heartfelt Wish -->
+            <div class="bg-[#071226]/70 border border-[#d4af37]/30 rounded-2xl p-5 sm:p-7 mb-8 shadow-inner">
+                <p class="text-sm sm:text-base leading-relaxed text-[#f8f5ec] whitespace-pre-line">
+Its my 1st Wish to uhh Nanna
+Happy New year to uhh my dearestuu srivaruu😍 njoy This spl year vth lots of love💖💝 as our dreams come true nannaa🥹🥰. Iam so lucky to have uhh in my little world 🥹. Your the best gift ever from god🥰😇. You are the one who will tack care of me like my family🥹🫶🏻😇☺️. Your my stress booster🤩. Your my strength💪. Iam always there for uhh in any worest situation🫶🏻. Iam thankful to god becoz...god gave me the most expensive gift.I’m so lucky to have a best Srivaru like you. Thank you for always being there, making me laugh, and understanding me without words. Stay amazing—don’t change, ever! ✨.I’m really grateful for you. May this year bring you lots of smiles, success, and happiness 🎈😊. Once again happy New year to uhhh nannaa🥰😍🫶🏻👊.Be safe🙌
+                </p>
+            </div>
+
+            <!-- Couple Photo Upload Placeholder -->
+            <div class="mb-8 text-center">
+                <h3 class="font-playfair text-xl sm:text-2xl text-[#f9e29c] font-bold mb-4">
+                    Our Together Pic ❤️
+                </h3>
+                <div class="relative mx-auto max-w-sm rounded-3xl p-2 bg-gradient-to-br from-[#f9e29c] via-[#d4af37] to-[#aa8220] shadow-2xl">
+                    <div class="relative bg-[#071226] rounded-[1.25rem] overflow-hidden aspect-[4/3] flex flex-col items-center justify-center p-4">
+                        <img id="couple-photo-preview" src="" alt="Our Together Pic" class="hidden w-full h-full object-cover rounded-xl">
+                        <div id="couple-photo-placeholder" class="flex flex-col items-center justify-center text-center gap-2">
+                            <span class="text-4xl">💑</span>
+                            <p class="text-xs sm:text-sm text-[#f9e29c]/80">Select our favourite together photo</p>
+                        </div>
+                    </div>
+                </div>
+                <label class="inline-block mt-4 px-6 py-2.5 rounded-full border border-[#d4af37]/70 text-[#f9e29c] hover:bg-[#d4af37]/20 text-xs sm:text-sm font-medium cursor-pointer transition no-print">
+                    Upload Couple Photo 📷
+                    <input type="file" id="couple-photo-input" accept="image/*" class="hidden">
+                </label>
+            </div>
+
+            <!-- Lifetime Wishes Section -->
+            <div class="mb-8">
+                <h3 class="font-playfair text-xl sm:text-2xl text-[#f9e29c] font-bold mb-4 flex items-center gap-2">
+                    <span>✨</span> My Life Time Wishes With You
+                </h3>
+                <p class="text-xs text-[#f9e29c]/70 mb-3">Tap any wish to mark it with a glowing heart 💛</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-[15px] text-[#f8f5ec]" id="wishes-list">
+                    <li class="wish-card flex items-start gap-2.5 bg-[#0c1f3f]/75 border border-[#d4af37]/25 p-3.5 rounded-xl cursor-pointer transition hover:border-[#f9e29c]/70 select-none">
+                        <span class="wish-heart text-[#d4af37] mt-0.5 transition-transform">🤍</span>
+                        <span>Ninu pelli cheskodam</span>
+                    </li>
+                    <li class="wish-card flex items-start gap-2.5 bg-[#0c1f3f]/75 border border-[#d4af37]/25 p-3.5 rounded-xl cursor-pointer transition hover:border-[#f9e29c]/70 select-none">
+                        <span class="wish-heart text-[#d4af37] mt-0.5 transition-transform">🤍</span>
+                        <span>Nitho chala ekuvaga time spend cheyadam</span>
+                    </li>
+                    <li class="wish-card flex items-start gap-2.5 bg-[#0c1f3f]/75 border border-[#d4af37]/25 p-3.5 rounded-xl cursor-pointer transition hover:border-[#f9e29c]/70 select-none">
+                        <span class="wish-heart text-[#d4af37] mt-0.5 transition-transform">🤍</span>
+                        <span>Ne hand pattukoni ala walk chesthu kaburlu chepadam</span>
+                    </li>
+                    <li class="wish-card flex items-start gap-2.5 bg-[#0c1f3f]/75 border border-[#d4af37]/25 p-3.5 rounded-xl cursor-pointer transition hover:border-[#f9e29c]/70 select-none">
+                        <span class="wish-heart text-[#d4af37] mt-0.5 transition-transform">🤍</span>
+                        <span>Nitho life antha happy gah undatam</span>
+                    </li>
+                    <li class="wish-card flex items-start gap-2.5 bg-[#0c1f3f]/75 border border-[#d4af37]/25 p-3.5 rounded-xl cursor-pointer transition hover:border-[#f9e29c]/70 select-none">
+                        <span class="wish-heart text-[#d4af37] mt-0.5 transition-transform">🤍</span>
+                        <span>Nitho godava padali malli kalisipovali</span>
+                    </li>
+                    <li class="wish-card flex items-start gap-2.5 bg-[#0c1f3f]/75 border border-[#d4af37]/25 p-3.5 rounded-xl cursor-pointer transition hover:border-[#f9e29c]/70 select-none">
+                        <span class="wish-heart text-[#d4af37] mt-0.5 transition-transform">🤍</span>
+                        <span>Nuv nen mana buddodu edhi chalu nak e life ki</span>
+                    </li>
+                    <li class="wish-card flex items-start gap-2.5 bg-[#0c1f3f]/75 border border-[#d4af37]/25 p-3.5 rounded-xl cursor-pointer transition hover:border-[#f9e29c]/70 select-none">
+                        <span class="wish-heart text-[#d4af37] mt-0.5 transition-transform">🤍</span>
+                        <span>Nitho kalisi bike ride ki povali adhi kuda rainy night🤭</span>
+                    </li>
+                    <li class="wish-card flex items-start gap-2.5 bg-[#0c1f3f]/75 border border-[#d4af37]/25 p-3.5 rounded-xl cursor-pointer transition hover:border-[#f9e29c]/70 select-none">
+                        <span class="wish-heart text-[#d4af37] mt-0.5 transition-transform">🤍</span>
+                        <span>Nitho kichen lo romance cheyali🤭</span>
+                    </li>
+                    <li class="wish-card flex items-start gap-2.5 bg-[#0c1f3f]/75 border border-[#d4af37]/25 p-3.5 rounded-xl cursor-pointer transition hover:border-[#f9e29c]/70 select-none">
+                        <span class="wish-heart text-[#d4af37] mt-0.5 transition-transform">🤍</span>
+                        <span>Daily mrng levagane ninnu dagara chudali chusina ventane nik oka kiss evali😘🫠</span>
+                    </li>
+                    <li class="wish-card flex items-start gap-2.5 bg-[#0c1f3f]/75 border border-[#d4af37]/25 p-3.5 rounded-xl cursor-pointer transition hover:border-[#f9e29c]/70 select-none">
+                        <span class="wish-heart text-[#d4af37] mt-0.5 transition-transform">🤍</span>
+                        <span>Ne hair tho adukovali</span>
+                    </li>
+                    <li class="wish-card flex items-start gap-2.5 bg-[#0c1f3f]/75 border border-[#d4af37]/25 p-3.5 rounded-xl cursor-pointer transition hover:border-[#f9e29c]/70 select-none">
+                        <span class="wish-heart text-[#d4af37] mt-0.5 transition-transform">🤍</span>
+                        <span>Ninnu gattiga hug cheskoni nyt antha nidra povali🫂🫠</span>
+                    </li>
+                    <li class="wish-card flex items-start gap-2.5 bg-[#0c1f3f]/75 border border-[#d4af37]/25 p-3.5 rounded-xl cursor-pointer transition hover:border-[#f9e29c]/70 select-none">
+                        <span class="wish-heart text-[#d4af37] mt-0.5 transition-transform">🤍</span>
+                        <span>Nitho anni share cheskovali🫶</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Promise Section -->
+            <div class="bg-gradient-to-br from-[#142c54] to-[#08152b] border border-[#d4af37]/50 rounded-2xl p-5 sm:p-7 mb-8 relative">
+                <h3 class="font-playfair text-xl sm:text-2xl text-[#f9e29c] font-bold mb-3">
+                    My Promise For You! 🫶
+                </h3>
+                <p class="text-sm sm:text-base leading-relaxed text-[#f8f5ec]">
+                    Nen apudu nitho ney unta🫶 Nen nitho na lyf antha share cheskovali anukuntunah🫠Nuv nak kavali rah 🥹I con't imagine my lyf vthout uhh😔 Nen ninnu ntha la love chesthunano matalo chepalenu🫠 Nduko chala thakkuva tym lone ekuvaga connect ayav. Random gah meet ayam online lo epudu The most Importent Person ayav🫂😘Thanks for being my soulmate nanna🥹🫶🫂 Nah life antha nitho ney evaru accept chesina cheyakunah edhi nah prms🫠🫳 I love uhh so muchh nannaaaaaaa😘🫂🫶 Missing uhh alot nannaa🥹🫂🫂😔
+                </p>
+            </div>
+
+            <!-- Proposal Climax Section -->
+            <div class="bg-gradient-to-b from-[#1a325c] to-[#071226] border-2 border-[#d4af37]/70 rounded-3xl p-6 sm:p-8 mb-8 text-center shadow-2xl relative overflow-hidden">
+                <p class="text-xs uppercase tracking-[0.25em] text-[#f9e29c]/80 mb-2">One Last Question</p>
+                <h3 class="font-playfair gold-text text-2xl sm:text-3xl font-bold mb-6">
+                    Will You Marry Me Nannaa🤌?
+                </h3>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button id="yes-forever-btn" class="btn-glow w-full sm:w-auto px-8 py-3.5 rounded-full font-bold text-sm sm:text-base cursor-pointer">
+                        Yes, Forever! 💍
+                    </button>
+                    <button id="playful-no-btn" class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-[#d4af37]/50 text-[#f9e29c] hover:bg-[#d4af37]/15 text-sm font-medium transition cursor-pointer">
+                        Maybe Later? 🤭
+                    </button>
+                </div>
+                <p id="proposal-response" class="hidden mt-5 text-base sm:text-lg font-semibold text-[#f9e29c]">
+                    Yayy! I knew it! Forever yours, my dearest Srivaru! 💖💍✨
+                </p>
+            </div>
+
+            <!-- Favourite Pic Upload Placeholder (Last Section) -->
+            <div class="mb-8 text-center">
+                <h3 class="font-playfair text-xl sm:text-2xl text-[#f9e29c] font-bold mb-4">
+                    Your Favourite Pic ✨
+                </h3>
+                <div class="relative mx-auto max-w-sm rounded-3xl p-2 bg-gradient-to-br from-[#f9e29c] via-[#d4af37] to-[#aa8220] shadow-2xl">
+                    <div class="relative bg-[#071226] rounded-[1.25rem] overflow-hidden aspect-[4/3] flex flex-col items-center justify-center p-4">
+                        <img id="fav-photo-preview" src="" alt="Your Favourite Pic" class="hidden w-full h-full object-cover rounded-xl">
+                        <div id="fav-photo-placeholder" class="flex flex-col items-center justify-center text-center gap-2">
+                            <span class="text-4xl">✨</span>
+                            <p class="text-xs sm:text-sm text-[#f9e29c]/80">Add your 2nd favourite photo here</p>
+                        </div>
+                    </div>
+                </div>
+                <label class="inline-block mt-4 px-6 py-2.5 rounded-full border border-[#d4af37]/70 text-[#f9e29c] hover:bg-[#d4af37]/20 text-xs sm:text-sm font-medium cursor-pointer transition no-print">
+                    Upload Favourite Pic 📷
+                    <input type="file" id="fav-photo-input" accept="image/*" class="hidden">
+                </label>
+            </div>
+
+            <!-- Navigation & Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 no-print">
+                <button id="back-to-card-btn" class="w-full sm:w-auto px-7 py-3 rounded-full border border-[#d4af37]/60 text-[#f9e29c] hover:bg-[#d4af37]/15 text-sm font-semibold transition cursor-pointer">
+                    ← Back to QR Card
+                </button>
+                <button id="print-letter-btn" class="btn-glow w-full sm:w-auto px-7 py-3 rounded-full font-bold text-sm transition cursor-pointer">
+                    Print / Save Letter
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* =========================================
+           1. Utility: Toast Notification
+        ========================================= */
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        /* =========================================
+           2. QR Code Generation (Real & Scannable)
+        ========================================= */
+        let qrcodeInstance = null;
+        const qrContainer = document.getElementById('qrcode-container');
+
+        function renderQRCode(text) {
+            qrContainer.innerHTML = '';
+            try {
+                qrcodeInstance = new QRCode(qrContainer, {
+                    text: text,
+                    width: 200,
+                    height: 200,
+                    colorDark: "#071226",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (err) {
+                console.error("QR Error:", err);
+                showToast("Could not generate QR code. Try a shorter text.");
+            }
+        }
+
+        // Default QR points to current URL (if hosted) or a sweet default message
+        const defaultQRValue = window.location.href.startsWith('http')
+            ? window.location.href
+            : "Happy New Year & Happy Born Day Nanna! You are my strength, my stress booster, and my forever soulmate. Love you endlessly!";
+
+        /* =========================================
+           3. Screen Transitions & Floating Hearts
+        ========================================= */
+        const cardFront = document.getElementById('card-front');
+        const surpriseReveal = document.getElementById('surprise-reveal');
+        const openSurpriseBtn = document.getElementById('open-surprise-btn');
+        const backToCardBtn = document.getElementById('back-to-card-btn');
+
+        function spawnFloatingHearts(count = 20) {
+            const emojis = ['❤️', '💖', '✨', '💛', '🫶', '🎉'];
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'floating-heart';
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    el.style.left = Math.random() * 95 + 'vw';
+                    el.style.fontSize = (18 + Math.random() * 20) + 'px';
+                    el.style.animationDuration = (3 + Math.random() * 3) + 's';
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 6000);
+                }, i * 120);
+            }
+        }
+
+        openSurpriseBtn.addEventListener('click', () => {
+            cardFront.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                cardFront.classList.add('hidden');
+                surpriseReveal.classList.remove('hidden');
+                setTimeout(() => {
+                    surpriseReveal.classList.remove('opacity-0', 'translate-y-6');
+                }, 50);
+                spawnFloatingHearts(28);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 400);
+        });
+
+        backToCardBtn.addEventListener('click', () => {
+            surpriseReveal.classList.add('opacity-0', 'translate-y-6');
+            setTimeout(() => {
+                surpriseReveal.classList.add('hidden');
+                cardFront.classList.remove('hidden');
+                setTimeout(() => {
+                    cardFront.classList.remove('opacity-0', 'scale-95');
+                }, 50);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 400);
+        });
+
+        /* =========================================
+           4. QR Editor & Download / Print Handlers
+        ========================================= */
+        const toggleQrEditorBtn = document.getElementById('toggle-qr-editor-btn');
+        const qrEditorPanel = document.getElementById('qr-editor-panel');
+        const customQrInput = document.getElementById('custom-qr-input');
+        const generateQrBtn = document.getElementById('generate-qr-btn');
+        const downloadQrBtn = document.getElementById('download-qr-btn');
+        const printCardBtn = document.getElementById('print-card-btn');
+        const printLetterBtn = document.getElementById('print-letter-btn');
+
+        toggleQrEditorBtn.addEventListener('click', () => {
+            qrEditorPanel.classList.toggle('hidden');
+        });
+
+        generateQrBtn.addEventListener('click', () => {
+            const val = customQrInput.value.trim();
+            if (!val) {
+                showToast("Please paste a link or enter text first!");
+                return;
+            }
+            renderQRCode(val);
+            showToast("New scannable QR Code generated! ✨");
+        });
+
+        downloadQrBtn.addEventListener('click', () => {
+            const canvas = qrContainer.querySelector('canvas');
+            const img = qrContainer.querySelector('img');
+            let dataUrl = null;
+            if (canvas) {
+                dataUrl = canvas.toDataURL('image/png');
+            } else if (img) {
+                dataUrl = img.src;
+            }
+            if (dataUrl) {
+                const a = document.createElement('a');
+                a.href = dataUrl;
+                a.download = 'new-year-surprise-qr.png';
+                a.click();
+                showToast("QR Code downloaded! ❤️");
+            } else {
+                showToast("QR Code not ready yet.");
+            }
+        });
+
+        printCardBtn.addEventListener('click', () => window.print());
+        printLetterBtn.addEventListener('click', () => window.print());
+
+        /* =========================================
+           4b. Local Photo Upload Previews
+        ========================================= */
+        function setupPhotoUpload(inputId, previewId, placeholderId) {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            const placeholder = document.getElementById(placeholderId);
+            if (!input) return;
+
+            input.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    preview.src = event.target.result;
+                    preview.classList.remove('hidden');
+                    placeholder.classList.add('hidden');
+                    showToast("Photo added successfully! ❤️");
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        setupPhotoUpload('couple-photo-input', 'couple-photo-preview', 'couple-photo-placeholder');
+        setupPhotoUpload('fav-photo-input', 'fav-photo-preview', 'fav-photo-placeholder');
+
+        /* =========================================
+           4c. Interactive Wishes Checkboxes
+        ========================================= */
+        document.querySelectorAll('.wish-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const heart = card.querySelector('.wish-heart');
+                const isChecked = card.classList.toggle('border-[#f9e29c]');
+                if (isChecked) {
+                    heart.textContent = '💖';
+                    card.classList.add('bg-[#142c54]');
+                } else {
+                    heart.textContent = '🤍';
+                    card.classList.remove('bg-[#142c54]');
+                }
+            });
+        });
+
+        /* =========================================
+           4d. Proposal Climax Celebration
+        ========================================= */
+        const yesForeverBtn = document.getElementById('yes-forever-btn');
+        const playfulNoBtn = document.getElementById('playful-no-btn');
+        const proposalResponse = document.getElementById('proposal-response');
+
+        if (yesForeverBtn) {
+            yesForeverBtn.addEventListener('click', () => {
+                proposalResponse.classList.remove('hidden');
+                spawnFloatingHearts(40);
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(createFirework, i * 250);
+                }
+                showToast("Forever starts now! 💍💖");
+            });
+        }
+
+        if (playfulNoBtn) {
+            playfulNoBtn.addEventListener('click', () => {
+                const responses = [
+                    "Think again Nannaa! 🥺",
+                    "Only 'Yes' is allowed! 🤭",
+                    "Come on Srivaruu, tap Yes! 💍"
+                ];
+                playfulNoBtn.textContent = responses[Math.floor(Math.random() * responses.length)];
+                spawnFloatingHearts(8);
+            });
+        }
+
+        /* =========================================
+           5. Animated Fireworks & Twinkling Stars
+        ========================================= */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let fireworks = [];
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            stars = [];
+            const starCount = Math.floor((canvas.width * canvas.height) / 9000);
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.4 + 0.3,
+                    alpha: Math.random(),
+                    delta: (Math.random() * 0.02 + 0.005) * (Math.random() > 0.5 ? 1 : -1)
+                });
+            }
+        }
+
+        function createFirework() {
+            const x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+            const y = Math.random() * canvas.height * 0.45 + 40;
+            const colors = ['#f9e29c', '#d4af37', '#fff6cf', '#ffcf70', '#ffffff'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < 36; i++) {
+                const angle = (Math.PI * 2 / 36) * i;
+                const speed = Math.random() * 2.5 + 1.2;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.01,
+                    color: color,
+                    size: Math.random() * 2 + 1
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw twinkling stars
+            stars.forEach(s => {
+                s.alpha += s.delta;
+                if (s.alpha <= 0.1 || s.alpha >= 1) s.delta *= -1;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(249, 226, 156, ${s.alpha})`;
+                ctx.fill();
+            });
+
+            // Randomly launch fireworks
+            if (Math.random() < 0.018) {
+                createFirework();
+            }
+
+            // Update & draw firework particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.025; // subtle gravity
+                p.alpha -= p.decay;
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        window.onload = function () {
+            resizeCanvas();
+            renderQRCode(defaultQRValue);
+            createFirework();
+            animate();
+        };
+    </script>
+</body>
+</html>
